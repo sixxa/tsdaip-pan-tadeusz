@@ -1,0 +1,38 @@
+         196109249 function calls (196076009 primitive calls) in 47.515 seconds
+
+   Ordered by: cumulative time
+   List reduced from 2302 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.053    0.053   47.515   47.515 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/cli.py:71(main)
+        1   19.730   19.730   40.279   40.279 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/dictionary.py:63(dictionary_stats)
+ 59161297    9.699    0.000   13.781    0.000 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/language.py:16(is_letter)
+122259768    9.272    0.000    9.272    0.000 {method 'casefold' of 'str' objects}
+        1    1.379    1.379    3.719    3.719 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/dictionary.py:48(load_dictionary_set)
+        1    0.000    0.000    2.321    2.321 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/reporting.py:135(write_report)
+        1    0.104    0.104    2.209    2.209 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/reporting.py:46(_format_dict_block)
+        4    0.073    0.018    2.128    0.532 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/reporting.py:23(top_with_ties)
+     2537    1.740    0.001    2.058    0.001 {built-in method builtins.sorted}
+       12    0.000    0.000    2.056    0.171 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/reporting.py:17(sort_counts)
+   257567    0.090    0.000    1.687    0.000 /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/collections/__init__.py:679(update)
+   257542    1.452    0.000    1.452    0.000 {built-in method _collections._count_elements}
+  4827725    1.179    0.000    1.179    0.000 {method 'add' of 'set' objects}
+   472012    0.368    0.000    1.149    0.000 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/dictionary.py:33(_split_line)
+   495295    0.651    0.000    0.651    0.000 {method 'split' of 'str' objects}
+        4    0.178    0.044    0.616    0.154 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/works.py:84(_scan_file)
+  4601743    0.317    0.000    0.317    0.000 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/reporting.py:20(<lambda>)
+        1    0.000    0.000    0.312    0.312 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/works.py:116(works_stats)
+        1    0.000    0.000    0.308    0.308 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/works.py:107(load_works)
+        1    0.000    0.000    0.255    0.255 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/plotting.py:14(plot_frequencies)
+    21532    0.104    0.000    0.219    0.000 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/src/tsdaip/works.py:49(tokenize)
+        4    0.000    0.000    0.213    0.053 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/.venv/lib/python3.14/site-packages/matplotlib/figure.py:3341(savefig)
+        4    0.000    0.000    0.213    0.053 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/.venv/lib/python3.14/site-packages/matplotlib/backend_bases.py:2051(print_figure)
+        8    0.000    0.000    0.178    0.022 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/.venv/lib/python3.14/site-packages/matplotlib/artist.py:92(draw_wrapper)
+   1224/8    0.002    0.000    0.178    0.022 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/.venv/lib/python3.14/site-packages/matplotlib/artist.py:53(draw_wrapper)
+        8    0.000    0.000    0.178    0.022 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/.venv/lib/python3.14/site-packages/matplotlib/figure.py:3244(draw)
+     20/8    0.000    0.000    0.175    0.022 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/.venv/lib/python3.14/site-packages/matplotlib/image.py:116(_draw_list_compositing_images)
+       12    0.000    0.000    0.175    0.015 /Users/newname/Documents/uni/Tornike_Sikharulidze_TSDAIP/.venv/lib/python3.14/site-packages/matplotlib/axes/_base.py:3161(draw)
+384330/384309    0.074    0.000    0.163    0.000 {built-in method builtins.isinstance}
+    17494    0.012    0.000    0.160    0.000 <frozen codecs>:322(decode)
+
+
