@@ -1,4 +1,4 @@
-"""Matplotlib helpers — no seaborn dependency."""
+"""Matplotlib helpers"""
 
 from __future__ import annotations
 

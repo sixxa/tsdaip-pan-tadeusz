@@ -116,9 +116,17 @@ def similarity_score(
     one_minus_jsd = max(0.0, min(1.0, 1.0 - jsd))
     ttr_sim = max(0.0, 1.0 - abs(type_token_ratio(list_a) - type_token_ratio(list_b)))
 
+    """len_a, len_b = mean_word_length(list_a), mean_word_length(list_b)
+      denom = max(len_a, len_b) or 1
+      len_sim = max(0.0, 1.0 - abs(len_a - len_b) / denom)"""
+
     w_cos, w_jsd, w_ttr = weights
     score = w_cos * cos + w_jsd * one_minus_jsd + w_ttr * ttr_sim
     return float(round(100.0 * score, 4))
+
+    """w_cos, w_jsd, w_ttr, w_len = weights
+      score = w_cos*cos + w_jsd*one_minus_jsd + w_ttr*ttr_sim + w_len*len_sim
+      return float(round(100.0 * score, 4))"""
 
 
 def pairwise_similarity(

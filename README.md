@@ -43,13 +43,31 @@ Arguments:
 | `--frequencies N` | Compute and report the top-N frequencies per file and the pairwise similarity matrix. |
 | `--language CODE` | Language profile (default `pl`). |
 
+cli.py : main()
+  │
+  ├─ build_parser()              ← reads your command-line flags (argparse)
+  ├─ get_language()              ← language.py   (pick PL/EN/ES)
+  │
+  ├─ dictionary_stats()          ← dictionary.py   (if --dictionary-stats / --all-stats)
+  ├─ works_stats()               ← works.py        (if --works-stats / --all-stats)
+  ├─ load_works()                ← works.py        (if --no-words or --frequencies)
+  ├─ load_dictionary_set()       ← dictionary.py   (if --no-words)
+  ├─ no_words()                  ← analysis.py     (if --no-words)
+  ├─ frequencies()               ← analysis.py     (if --frequencies)
+  ├─ pairwise_similarity()       ← analysis.py     (if --frequencies + 2+ files)
+  │
+  ├─ write_report()              ← reporting.py    (always — writes report.txt)
+  │
+  ├─ plot_frequencies()          ← plotting.py     (if --frequencies)
+  ├─ plot_similarity_matrix()    ← plotting.py     (if --frequencies + 2+ files)
+  └─ plot_one_vs_rest()          ← plotting.py     (loop, one per file)
+
 ### Flag-naming note
 
 The course PDF reuses `--dictionary-stats` for *both* the dictionary block
-and the works block. That is almost certainly a typo. This implementation
-exposes both names explicitly (`--dictionary-stats`, `--works-stats`) and
+and the works block. This implementation exposes both names explicitly (`--dictionary-stats`, `--works-stats`) and
 a convenience flag (`--all-stats`) that toggles both. This is documented
-intentionally so the grader sees the deliberate decision.
+intentionally.
 
 ## Layout
 

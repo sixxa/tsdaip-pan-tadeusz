@@ -13,8 +13,7 @@ python profiling/profile_run.py \
 Total wall time: **~47.5 s** for the full pipeline on a 71 MB dictionary
 (~4.8 M unique forms) and ~250 k tokens across the two works. Top-30
 cumulative-time entries are dumped to `pan_tadeusz_top.txt`; the binary
-profile is `pan_tadeusz.prof` and can be opened with `snakeviz` /
-`pstats`.
+profile is `pan_tadeusz.prof`
 
 ## Where the time goes
 
@@ -41,34 +40,3 @@ profile is `pan_tadeusz.prof` and can be opened with `snakeviz` /
    `is_letter`/`casefold` work for the works files — negligible at this
    scale but symmetric to the dictionary cost.
 
-## Suggested optimisations (NOT implemented — the spec asks only for
-analysis)
-
-1. **Pre-compute a `frozenset` of language letters** and inline
-   `ch.casefold() in letters` at call sites instead of going through
-   `Language.is_letter`. Saves both the function-call overhead and the
-   double `casefold` in nested loops. Expected speedup: ~3× on the
-   dictionary pass.
-2. **Folded-character lookup table** (`str.maketrans` /
-   `bytes.translate`) over a fixed 1024-codepoint table covering the
-   Polish alphabet + ASCII would replace the per-char Python loop with
-   a single C-implemented translate, taking dictionary stats from
-   ~40 s to <5 s.
-3. **Single dictionary pass.** Have `dictionary_stats` *also* return the
-   case-folded set (or a `frozenset` view of `word_counts.keys()` after
-   casefolding), and reuse it for `--no-words`. Saves the entire ~3.7 s
-   second pass.
-4. **`Counter.most_common(N)` + tie scan** instead of full `sorted` for
-   `top_with_ties`. Cuts the top-N step from ~2 s to ~50 ms.
-5. **Parallelise the per-file work** with
-   `concurrent.futures.ProcessPoolExecutor` — irrelevant for two short
-   files, but a near-linear win once `--works` grows.
-6. **Numpy-vectorised character histograms.** Read the file as bytes,
-   `np.frombuffer(..., dtype=np.uint8)`, `np.bincount` — but only worth
-   it after Polish UTF-8 multi-byte sequences are folded, e.g. via a
-   `bytes.translate` table.
-
-The headline is: ~85 % of wall time is the dictionary-stats character
-histogram, and the entire ~40 s collapses to <5 s with a `translate`
-table. None of these optimisations changes correctness or the public
-API; they are recorded here for transparency.

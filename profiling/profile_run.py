@@ -20,6 +20,18 @@ from tsdaip.cli import main
 HERE = Path(__file__).parent
 BINARY = HERE / "pan_tadeusz.prof"
 TEXT = HERE / "pan_tadeusz_top.txt"
+DEFAULT_ARGS = [
+    "--dictionary",
+    "task/odm.txt",
+    "--works",
+    "task/Pan Tadeusz text.txt,task/Pan Tadeusz Gutenberg.txt",
+    "--output",
+    "out/report.txt",
+    "--all-stats",
+    "--no-words",
+    "--frequencies",
+    "20",
+]
 
 
 def run(argv: list[str]) -> None:
@@ -39,4 +51,7 @@ def run(argv: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    run(sys.argv[1:])
+    argv = sys.argv[1:] or DEFAULT_ARGS
+    if not sys.argv[1:]:
+        print("No CLI args provided; using profiling defaults.")
+    run(argv)
